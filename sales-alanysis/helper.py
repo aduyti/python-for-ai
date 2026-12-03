@@ -11,6 +11,7 @@ def calculate_total(quantity, price):
     """
     return quantity * price
 
+
 def format_currency(value):
     """
     Format a numeric value as currency.
@@ -23,9 +24,10 @@ def format_currency(value):
     """
     return f"${(value):,.2f}"
 
+
 # This keeps running even if file doesn't exist
 try:
-    with open('data.txt', 'r') as f:
+    with open("data.txt", "r") as f:
         content = f.read()
 except FileNotFoundError:
     print("Could not find data.txt")

@@ -1,8 +1,8 @@
-import requests
-import pandas as pd
-import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
-import os
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import requests
 
 # 1. Get weather data
 today = datetime.now()
@@ -15,24 +15,26 @@ response = requests.get(url)
 data = response.json()
 
 # 2. Process with pandas
-df = pd.DataFrame({
-    'date': pd.to_datetime(data['daily']['time']),
-    'max_temp': data['daily']['temperature_2m_max'],
-    'min_temp': data['daily']['temperature_2m_min']
-})
+df = pd.DataFrame(
+    {
+        "date": pd.to_datetime(data["daily"]["time"]),
+        "max_temp": data["daily"]["temperature_2m_max"],
+        "min_temp": data["daily"]["temperature_2m_min"],
+    }
+)
 
 # 3. Calculate average
-df['avg_temp'] = (df['max_temp'] + df['min_temp']) / 2
+df["avg_temp"] = (df["max_temp"] + df["min_temp"]) / 2
 
 # 4. Create visualization
 plt.figure(figsize=(10, 6))
-plt.plot(df['date'], df['max_temp'], label='Max')
-plt.plot(df['date'], df['min_temp'], label='Min')
-plt.plot(df['date'], df['avg_temp'], label='Average')
+plt.plot(df["date"], df["max_temp"], label="Max")
+plt.plot(df["date"], df["min_temp"], label="Min")
+plt.plot(df["date"], df["avg_temp"], label="Average")
 
-plt.xlabel('Date')
-plt.ylabel('Temperature (°C)')
-plt.title('Dhaka Weather - Past Week')
+plt.xlabel("Date")
+plt.ylabel("Temperature (°C)")
+plt.title("Dhaka Weather - Past Week")
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.xticks(rotation=45)
